@@ -52,6 +52,6 @@
         <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Days" Version="11.0.214" />
         <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Months" Version="11.0.187" />
         <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Weeks" Version="11.0.181" />
-        <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Years" Version="11.0.170" />
+        <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Years" Version="11.0.171" />
     </ItemGroup>
 </Project>
