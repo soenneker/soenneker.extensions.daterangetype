@@ -49,9 +49,9 @@
         <PackageReference Include="Soenneker.Enums.DateRangeType" Version="11.0.204" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Days" Version="11.0.238" />
+        <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Days" Version="11.0.239" />
         <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Months" Version="11.0.209" />
-        <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Weeks" Version="11.0.202" />
+        <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Weeks" Version="11.0.203" />
         <PackageReference Include="Soenneker.Extensions.DateTimeOffsets.Years" Version="11.0.190" />
     </ItemGroup>
 </Project>
