@@ -26,9 +26,9 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
 
         (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) = dateRange.GetDateTimesFromRange(Tz.Eastern);
 
-        System.DateTimeOffset eastern1 = startAt.Value.ToTz(Tz.Eastern);
+        System.DateTimeOffset eastern1 = (startAt ?? throw new System.InvalidOperationException("Expected startAt to be set")).ToTz(Tz.Eastern);
 
-        System.DateTimeOffset eastern2 = endAt.Value.ToTz(Tz.Eastern);
+        System.DateTimeOffset eastern2 = (endAt ?? throw new System.InvalidOperationException("Expected endAt to be set")).ToTz(Tz.Eastern);
     }
 
     [Test]
@@ -38,9 +38,9 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
 
         (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) = dateRange.GetDateTimesFromRange(Tz.Eastern);
 
-        _ = startAt.Value.ToTz(Tz.Eastern);
+        _ = (startAt ?? throw new System.InvalidOperationException("Expected startAt to be set")).ToTz(Tz.Eastern);
 
-        _ = endAt.Value.ToTz(Tz.Eastern);
+        _ = (endAt ?? throw new System.InvalidOperationException("Expected endAt to be set")).ToTz(Tz.Eastern);
     }
 
     [Test]
@@ -50,9 +50,9 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
 
         (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) = dateRange.GetDateTimesFromRange(Tz.Eastern);
 
-        _ = startAt.Value.ToTz(Tz.Eastern);
+        _ = (startAt ?? throw new System.InvalidOperationException("Expected startAt to be set")).ToTz(Tz.Eastern);
 
-        _ = endAt.Value.ToTz(Tz.Eastern);
+        _ = (endAt ?? throw new System.InvalidOperationException("Expected endAt to be set")).ToTz(Tz.Eastern);
     }
 
     [Test]
@@ -62,8 +62,8 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
 
         (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) = dateRange.GetDateTimesFromRange(Tz.Eastern);
 
-        _ = startAt.Value.ToTz(Tz.Eastern);
-        _ = endAt.Value.ToTz(Tz.Eastern);
+        _ = (startAt ?? throw new System.InvalidOperationException("Expected startAt to be set")).ToTz(Tz.Eastern);
+        _ = (endAt ?? throw new System.InvalidOperationException("Expected endAt to be set")).ToTz(Tz.Eastern);
     }
 
     [Test]
@@ -73,10 +73,10 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
 
         (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) = dateRange.GetDateTimesFromRange(Tz.Eastern);
 
-        System.DateTimeOffset eastern1 = startAt.Value.ToTz(Tz.Eastern);
+        System.DateTimeOffset eastern1 = (startAt ?? throw new System.InvalidOperationException("Expected startAt to be set")).ToTz(Tz.Eastern);
         eastern1.Day.Should().Be(1);
 
-        _ = endAt.Value.ToTz(Tz.Eastern);
+        _ = (endAt ?? throw new System.InvalidOperationException("Expected endAt to be set")).ToTz(Tz.Eastern);
     }
 
     [Test]
@@ -107,10 +107,10 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
 
         (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) = dateRange.GetDateTimesFromRange(Tz.Eastern);
 
-        System.DateTimeOffset eastern1 = startAt.Value.ToTz(Tz.Eastern);
+        System.DateTimeOffset eastern1 = (startAt ?? throw new System.InvalidOperationException("Expected startAt to be set")).ToTz(Tz.Eastern);
         eastern1.Day.Should().Be(1);
 
-        System.DateTimeOffset eastern2 = endAt.Value.ToTz(Tz.Eastern);
+        System.DateTimeOffset eastern2 = (endAt ?? throw new System.InvalidOperationException("Expected endAt to be set")).ToTz(Tz.Eastern);
         eastern2.Day.Should().Be(31);
     }
 }
