@@ -113,4 +113,12 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
         System.DateTimeOffset eastern2 = endAt.Value.ToTz(Tz.Eastern);
         eastern2.Day.Should().Be(31);
     }
+
+    [Test]
+    public void Custom_range_has_no_boundaries()
+    {
+        var range = Soenneker.Enums.DateRangeType.DateRangeType.Custom.GetDateTimesFromRange(System.TimeZoneInfo.Utc);
+        if (range.startAt != null || range.endAt != null)
+            throw new System.InvalidOperationException();
+    }
 }

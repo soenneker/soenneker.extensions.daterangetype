@@ -21,9 +21,13 @@ public static class DateRangeTypeExtension
     [Pure]
     public static (System.DateTimeOffset? startAt, System.DateTimeOffset? endAt) GetDateTimesFromRange(this Enums.DateRangeType.DateRangeType dateRangeType, System.TimeZoneInfo timeZoneInfo)
     {
+        string name = dateRangeType.Name;
+        if (name == nameof(Enums.DateRangeType.DateRangeType.Custom))
+            return (null, null);
+
         System.DateTimeOffset utcNow = System.DateTimeOffset.UtcNow;
 
-        switch (dateRangeType.Name)
+        switch (name)
         {
             case Enums.DateRangeType.DateRangeType.TodayName:
                 {
@@ -36,8 +40,6 @@ public static class DateRangeTypeExtension
                     System.DateTimeOffset end = utcNow.ToEndOfPreviousTzDay(timeZoneInfo);
                     return (start, end);
                 }
-            case nameof(Enums.DateRangeType.DateRangeType.Custom):
-                return (null, null);
             case nameof(Enums.DateRangeType.DateRangeType.CurrentWeek):
                 {
                     System.DateTimeOffset start = utcNow.ToStartOfTzWeek(timeZoneInfo);
