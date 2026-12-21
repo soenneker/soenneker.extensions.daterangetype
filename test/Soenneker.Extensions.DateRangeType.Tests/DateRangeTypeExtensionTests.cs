@@ -15,8 +15,21 @@ public class DateRangeTypeExtensionTests : HostedUnitTest
     }
 
     [Test]
-    public void Default()
+    public void Today_uses_the_supplied_zone_and_a_fresh_end()
     {
+        var first = System.TimeZoneInfo.CreateCustomTimeZone("Same", System.TimeSpan.FromHours(3), "Test", "Test");
+        var second = System.TimeZoneInfo.CreateCustomTimeZone("Same", System.TimeSpan.FromHours(-5), "Test", "Test");
+        foreach (var zone in new[] { first, first, second, second, first })
+        {
+            var before = System.DateTimeOffset.UtcNow;
+            var (start, end) = Enums.DateRangeType.DateRangeType.Today.GetDateTimesFromRange(zone);
+            if (start is null || end is null || end < before || end > System.DateTimeOffset.UtcNow)
+                throw new System.InvalidOperationException("Expected a current range end.");
+
+            var localDate = System.TimeZoneInfo.ConvertTime(end.Value, zone).Date;
+            if (start.Value != new System.DateTimeOffset(localDate, zone.BaseUtcOffset))
+                throw new System.InvalidOperationException("Incorrect local midnight.");
+        }
     }
 
     [Test]

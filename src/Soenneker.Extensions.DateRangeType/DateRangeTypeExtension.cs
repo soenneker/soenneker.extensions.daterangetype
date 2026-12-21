@@ -12,6 +12,9 @@ namespace Soenneker.Extensions.DateRangeType;
 /// </summary>
 public static class DateRangeTypeExtension
 {
+    [System.ThreadStatic]
+    private static DateRangeBoundaries _boundaries;
+
     /// <summary>
     /// Resolves a date-range preset into UTC instants using local calendar boundaries in the supplied time zone.
     /// </summary>
@@ -27,52 +30,35 @@ public static class DateRangeTypeExtension
 
         System.DateTimeOffset utcNow = System.DateTimeOffset.UtcNow;
 
+        // The calendar boundaries are stable for this zone and local date.
+        // Keep the current end instant fresh even when the start is reused.
+        System.DateTime localDate = GetLocalDate(utcNow, timeZoneInfo);
+        ref DateRangeBoundaries bounds = ref _boundaries;
+        if (!ReferenceEquals(bounds.Zone, timeZoneInfo) || bounds.Date != localDate)
+            bounds = new DateRangeBoundaries { Zone = timeZoneInfo, Date = localDate };
+
         switch (name)
         {
             case Enums.DateRangeType.DateRangeType.TodayName:
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfTzDay(timeZoneInfo);
-                    return (start, utcNow);
-                }
+                return (bounds.Day ??= utcNow.ToStartOfTzDay(timeZoneInfo), utcNow);
             case nameof(Enums.DateRangeType.DateRangeType.Yesterday):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfPreviousTzDay(timeZoneInfo);
-                    System.DateTimeOffset end = utcNow.ToEndOfPreviousTzDay(timeZoneInfo);
-                    return (start, end);
-                }
+                return (bounds.PreviousDay ??= utcNow.ToStartOfPreviousTzDay(timeZoneInfo),
+                        bounds.PreviousDayEnd ??= utcNow.ToEndOfPreviousTzDay(timeZoneInfo));
             case nameof(Enums.DateRangeType.DateRangeType.CurrentWeek):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfTzWeek(timeZoneInfo);
-                    return (start, utcNow);
-                }
+                return (bounds.Week ??= utcNow.ToStartOfTzWeek(timeZoneInfo), utcNow);
             case nameof(Enums.DateRangeType.DateRangeType.PreviousWeek):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfPreviousTzWeek(timeZoneInfo);
-                    System.DateTimeOffset end = utcNow.ToEndOfPreviousTzWeek(timeZoneInfo);
-                    return (start, end);
-                }
+                return (bounds.PreviousWeek ??= utcNow.ToStartOfPreviousTzWeek(timeZoneInfo),
+                        bounds.PreviousWeekEnd ??= utcNow.ToEndOfPreviousTzWeek(timeZoneInfo));
             case nameof(Enums.DateRangeType.DateRangeType.CurrentMonth):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfTzMonth(timeZoneInfo);
-                    return (start, utcNow);
-                }
+                return (bounds.Month ??= utcNow.ToStartOfTzMonth(timeZoneInfo), utcNow);
             case nameof(Enums.DateRangeType.DateRangeType.PreviousMonth):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfPreviousTzMonth(timeZoneInfo);
-                    System.DateTimeOffset end = utcNow.ToEndOfPreviousTzMonth(timeZoneInfo);
-                    return (start, end);
-                }
+                return (bounds.PreviousMonth ??= utcNow.ToStartOfPreviousTzMonth(timeZoneInfo),
+                        bounds.PreviousMonthEnd ??= utcNow.ToEndOfPreviousTzMonth(timeZoneInfo));
             case nameof(Enums.DateRangeType.DateRangeType.CurrentYear):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfTzYear(timeZoneInfo);
-                    return (start, utcNow);
-                }
+                return (bounds.Year ??= utcNow.ToStartOfTzYear(timeZoneInfo), utcNow);
             case nameof(Enums.DateRangeType.DateRangeType.PreviousYear):
-                {
-                    System.DateTimeOffset start = utcNow.ToStartOfPreviousTzYear(timeZoneInfo);
-                    System.DateTimeOffset end = utcNow.ToEndOfPreviousTzYear(timeZoneInfo);
-                    return (start, end);
-                }
+                return (bounds.PreviousYear ??= utcNow.ToStartOfPreviousTzYear(timeZoneInfo),
+                        bounds.PreviousYearEnd ??= utcNow.ToEndOfPreviousTzYear(timeZoneInfo));
             default:
                 return (null, null);
         }
@@ -95,4 +81,10 @@ public static class DateRangeTypeExtension
                 return UnitOfTime.Second;
         }
     }
+
+    // Leave null-zone validation to the original preset-specific methods.
+    private static System.DateTime GetLocalDate(System.DateTimeOffset instant, System.TimeZoneInfo? zone) =>
+        zone is null || ReferenceEquals(zone, System.TimeZoneInfo.Utc)
+            ? instant.UtcDateTime.Date
+            : System.TimeZoneInfo.ConvertTime(instant, zone).Date;
 }
